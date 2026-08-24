@@ -1,0 +1,124 @@
+---
+layout: default
+title: Samuel Osei
+---
+
+<div class="intro">
+  <div class="intro-text">
+    <h1>Samuel Osei</h1>
+    <p>
+      I am interested in Human-Computer Interaction (HCI), Human-Centered Computing, and accessible technology. My
+      research interests include accessible computing, inclusive design, assistive technologies, and human-centered AI,
+      with a focus on designing technologies that expand educational and economic participation for persons with
+      disabilities in low-resource settings.
+    </p>
+    <p>
+      I completed my B.Sc. in Computer Engineering at <a href="https://www.knust.edu.gh">Kwame Nkrumah University of
+        Science and Technology (KNUST)</a>, where I was advised by <a
+        href="https://webapps.knust.edu.gh/staff/dirsearch/profile/summary/7e6952af14b8.html">Dr. (Mrs.)
+        Theresa-Samuelle M. A. Adjaidoo</a>.
+    </p>
+    <p>
+      I also lead <a href="https://techable.africa">TechAble</a>, a nonprofit working to expand access to the digital
+      economy for persons with disabilities through digital skills training, mentorship, and accessible technology
+      programs.
+    </p>
+    <p>
+      I am currently exploring thesis-based MSc and PhD opportunities in HCI and related areas. I am always open to
+      research collaborations and interesting conversations around inclusive technology.
+    </p>
+  </div>
+
+  <aside class="intro-side">
+    <img src="/media/samuel.jpg" alt="Samuel Osei" class="profile-pic">
+
+    <ul class="links">
+      <li><a href="mailto:sosei6013@gmail.com"><i class="fa-solid fa-envelope fa-fw"></i> Email</a></li>
+      <li><a href="https://docs.google.com/document/d/1XYY8Pj8L-I31-DKq43KoIlbNSZG56YbHHhwaHJN_DPI/edit?usp=sharing"><i
+            class="fa-solid fa-file-lines fa-fw"></i> CV</a></li>
+      <li><a href="https://github.com/oseiagm"><i class="fa-brands fa-github fa-fw"></i> GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/samuel-oseiagm"><i class="fa-brands fa-linkedin-in fa-fw"></i>
+          LinkedIn</a>
+      </li>
+      <li><a href="https://x.com/oseiagm"><i class="fa-brands fa-x-twitter fa-fw"></i> Twitter</a></li>
+    </ul>
+  </aside>
+</div>
+
+<section class="research">
+  <h2>Research & Projects</h2>
+  <div class="pubs">
+    {% for pub in site.data.publications.publications %}
+    <div class="pub">
+      {%- if pub.teaser -%}
+      {%- assign teaser_link = pub.website | default: pub.paper -%}
+      {%- assign ext = pub.teaser | split: "." | last | downcase -%}
+      {%- if teaser_link -%}<a href="{{ teaser_link }}">{%- endif -%}
+        {%- if ext == "mp4" or ext == "webm" or ext == "mov" -%}
+        <video class="pub-teaser" src="{{ pub.teaser }}" autoplay muted loop playsinline></video>
+        {%- else -%}
+        <img class="pub-teaser" src="{{ pub.teaser }}" alt="{{ pub.title }}">
+        {%- endif -%}
+        {%- if teaser_link -%}</a>{%- endif -%}
+      {%- endif -%}
+      <div class="pub-info">
+        <div class="pub-title"><b>{{ pub.title }}</b></div>
+        <div class="pub-authors">
+          {%- for author in pub.authors -%}
+          {%- assign clean = author | remove: "*" | remove: "†" | strip -%}
+          {%- assign display = author | replace: "†", "<sup>†</sup>" -%}
+          {%- assign person = site.data.publications.names | where: "name", clean | first -%}
+          {%- if person.link -%}<a href="{{ person.link }}">{% endif -%}
+            {%- if person.self -%}<b>{{ display }}</b>{%- else -%}{{ display }}{%- endif -%}
+            {%- if person.link -%}</a>{% endif -%}
+          {%- unless forloop.last -%}, {% endunless -%}
+          {%- endfor -%}
+        </div>
+        <div class="pub-venue"><i>{{ pub.venue }}</i>{% if pub.venue_note %} <b class="pub-note">{{ pub.venue_note
+            }}</b>{% endif %}</div>
+        <div class="pub-links">
+          {%- assign pub_links = "" | split: "" -%}
+          {%- if pub.paper -%}{%- capture link -%}<a href="{{ pub.paper }}">paper</a>{%- endcapture -%}{%- assign pub_links = pub_links | push: link -%}{%- endif -%}
+          {%- if pub.poster -%}{%- capture link -%}<a href="{{ pub.poster }}">poster</a>{%- endcapture -%}{%- assign pub_links = pub_links | push: link -%}{%- endif -%}
+          {%- if pub.website -%}{%- capture link -%}<a href="{{ pub.website }}">website</a>{%- endcapture -%}{%- assign pub_links = pub_links | push: link -%}{%- endif -%}
+          {%- if pub.code -%}{%- capture link -%}<a href="{{ pub.code }}">code</a>{%- endcapture -%}{%- assign pub_links = pub_links | push: link -%}{%- endif -%}
+          {{ pub_links | join: " / " }}
+        </div>
+        <div class="pub-blurb">{{ pub.blurb }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <h2>Grants & Honors</h2>
+  <div class="entry-list">
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">IEEE Computer Society Diversity & Inclusion Fund Grant ($8,000)</div>
+        <div class="entry-date">2024</div>
+      </div>
+      <div class="entry-subtitle">Competitive grant funding TechAble's digital skills and accessible technology training
+        for persons with disabilities in Ghana.</div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">IEEE Computer Society TCSE Grant ($1,500)</div>
+        <div class="entry-date">2024</div>
+      </div>
+      <div class="entry-subtitle">Grant awarded for Code2STEM computing and STEM education outreach to basic school
+        students.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Memberships & Affiliations</h2>
+  <ul class="bare" style="line-height: 1.8; margin-top: 0.75rem;">
+    <li><b>IEEE & IEEE Computer Society</b> (2024 &ndash; Present)</li>
+    <li><b>Black in AI</b> (2023 &ndash; Present)</li>
+    <li><b>National Society of Black Engineers (NSBE)</b> (2023 &ndash; Present)</li>
+  </ul>
+</section>

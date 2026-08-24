@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base target="_blank">
+
+  <title>{% if page.title and page.title != site.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
+
+  <!-- OpenGraph (link previews on Twitter, LinkedIn, Slack, iMessage, etc.) -->
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page.title | default: site.title }}">
+  <meta property="og:url" content="{{ page.url | replace:'index.html','' | absolute_url }}">
+  <meta property="og:description" content="{{ page.description | default: site.description }}">
+  <meta property="og:image" content="{{ '/media/samuel.jpg' | absolute_url }}">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ page.title | default: site.title }}">
+  <meta name="twitter:description" content="{{ page.description | default: site.description }}">
+  <meta name="twitter:image" content="{{ '/media/samuel.jpg' | absolute_url }}">
+  <meta name="twitter:site" content="@oseiagm">
+  <meta name="twitter:creator" content="@oseiagm">
+
+  <!-- Schema.org Person (Google Knowledge Graph signal) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Samuel Osei",
+    "url": "{{ site.url }}",
+    "image": "{{ '/media/samuel.jpg' | absolute_url }}",
+    "jobTitle": "Computer Science Researcher",
+    "sameAs": [
+      "https://github.com/oseiagm"
+    ]
+  }
+  </script>
+
+  <link rel="icon" type="image/png" href="/media/favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.0/css/all.min.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  {{ content }}
+  <footer>
+    &copy; Samuel Osei {{ 'now' | date: "%Y" }}. All rights reserved.
+  </footer>
+</body>
+</html>
