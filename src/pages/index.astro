@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Intro from '../components/Intro.astro';
+import Project from '../components/Project.astro';
+import EntryList from '../components/EntryList.astro';
+import { projects } from '../data/projects';
+import { grants, honors, service, experience, memberships } from '../data/entries';
+---
+<Base>
+  <Intro />
+
+  <section aria-labelledby="research">
+    <h2 id="research">Research &amp; Projects</h2>
+    <div class="pubs">
+      {projects.map((project) => <Project project={project} />)}
+    </div>
+  </section>
+
+  <section aria-labelledby="grants">
+    <h2 id="grants">Grants &amp; Funding</h2>
+    <EntryList entries={grants} />
+  </section>
+
+  <section aria-labelledby="honors">
+    <h2 id="honors">Honors &amp; Awards</h2>
+    <EntryList entries={honors} compact />
+  </section>
+
+  <section aria-labelledby="service">
+    <h2 id="service">Leadership &amp; Service</h2>
+    <EntryList entries={service} />
+  </section>
+
+  <section aria-labelledby="experience">
+    <h2 id="experience">Experience</h2>
+    <EntryList entries={experience} compact />
+  </section>
+
+  <section aria-labelledby="memberships">
+    <h2 id="memberships">Memberships</h2>
+    <EntryList entries={memberships} compact />
+  </section>
+
+  <p class="cv-note">
+    More detail in my <a href="/Samuel_Osei_CV.pdf" type="application/pdf">full CV<span class="visually-hidden"> (PDF)</span></a>.
+  </p>
+</Base>

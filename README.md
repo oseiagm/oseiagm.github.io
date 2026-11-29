@@ -2,21 +2,31 @@
 
 My personal academic website, live at [oseiagm.github.io](https://oseiagm.github.io).
 
-Built with [Jekyll](https://jekyllrb.com) as a single static page. Content lives in two places:
+Built with [Astro](https://astro.build) as a single static page and deployed to GitHub Pages by
+`.github/workflows/deploy.yml` on every push to `main`.
 
-- `index.html` — the page itself (intro, grants, memberships)
-- `_data/publications.json` — research & project entries (title, authors, links, teaser image)
+## Editing content
+
+- `src/components/Intro.astro`: bio paragraphs and contact links
+- `src/data/projects.ts`: Research & Projects entries (title, authors, links, optional teaser image in `src/assets/teasers/`)
+- `src/data/entries.ts`: grants, honors, leadership & service, experience, memberships
+- `src/styles/global.css`: all styling (light and dark mode)
+
+## Updating the CV
+
+The CV is written in LaTeX (`Samuel-Osei-Academic-CV-LaTeX/main.tex`). After recompiling, copy the PDF to
+`public/Samuel_Osei_CV.pdf` and commit. The URL `/Samuel_Osei_CV.pdf` stays the same.
 
 ## Running locally
 
-Requires Ruby with Bundler.
+Requires Node.js 22 or newer.
 
 ```sh
-bundle install
-bundle exec jekyll serve
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # outputs to dist/
+npm run preview  # serves dist/
 ```
-
-Then open <http://localhost:4000>.
 
 ## Credits
 

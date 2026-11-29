@@ -1,0 +1,323 @@
+:root {
+  --bg: #ffffff;
+  --text: #222222;
+  /* #595959 on white is 7:1; the old #777 fell just short of WCAG AA. */
+  --text-light: #595959;
+  --accent: #0360c4;
+  --accent-hover: #024a96;
+  --emph: #b34700;
+  --rule: #e5e5e5;
+  --focus: #0360c4;
+  --weight-regular: 400;
+  --weight-bold: 600;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16171a;
+    --text: #e6e6e6;
+    --text-light: #a8a8a8;
+    --accent: #6cb2ff;
+    --accent-hover: #9ccbff;
+    --emph: #ffa462;
+    --rule: #33353a;
+    --focus: #9ccbff;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Palatino', 'Palatino Linotype', 'Palatino LT STD', 'Book Antiqua', 'Georgia', serif;
+  font-weight: var(--weight-regular);
+  max-width: 56rem;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+/* Links inside running text are underlined so they don't rely on colour alone (WCAG 1.4.1). */
+p a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+p a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+p {
+  margin: 0.6em 0;
+}
+
+b,
+strong {
+  font-weight: var(--weight-bold);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.5em;
+}
+
+h2 {
+  font-size: 1.75em;
+  margin: 2.25rem 0 0;
+}
+
+.bare {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg);
+  border: 2px solid var(--focus);
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---------- Intro ---------- */
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr min(16em, 33%);
+  gap: 2rem;
+  align-items: start;
+}
+
+.profile-pic {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.intro-side {
+  container-type: inline-size;
+}
+
+.links {
+  margin-top: 1em;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.3em 0.8em;
+}
+
+.links li {
+  white-space: nowrap;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+
+@container (min-width: 11em) {
+  .links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@container (min-width: 32em) {
+  .links {
+    grid-template-columns: repeat(5, auto);
+    justify-content: center;
+  }
+}
+
+/* ---------- Projects ---------- */
+
+.pubs {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin-top: 1.25rem;
+}
+
+.pub {
+  display: grid;
+  grid-template-columns: 12em 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.pub.no-teaser {
+  grid-template-columns: 1fr;
+}
+
+.pub-teaser {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pub-title {
+  font-size: 1em;
+  font-weight: var(--weight-bold);
+  margin: 0;
+}
+
+.pub-note {
+  color: var(--emph);
+  margin-left: 0.5em;
+}
+
+.pub-blurb {
+  color: var(--text-light);
+  margin: 0.25em 0 0;
+}
+
+/* ---------- Entry lists ---------- */
+
+.entry-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0.75rem 0 0;
+}
+
+.entry-list.compact {
+  gap: 0.3rem;
+}
+
+.entry-title {
+  font-weight: var(--weight-bold);
+}
+
+.entry-date {
+  color: var(--text-light);
+  white-space: nowrap;
+}
+
+.entry-date::before {
+  content: '\00B7';
+  margin: 0 0.5em;
+}
+
+.entry-subtitle {
+  color: var(--text-light);
+}
+
+.cv-note {
+  margin-top: 2.5rem;
+}
+
+footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  color: var(--text-light);
+  font-size: 0.85em;
+  text-align: center;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 40em) {
+  body {
+    margin-top: 2rem;
+    padding: 0 1rem;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+  }
+
+  .intro-side {
+    order: -1;
+  }
+
+  .profile-pic {
+    max-width: 12em;
+    margin: 0 auto;
+  }
+
+  .links {
+    justify-content: center;
+  }
+
+  .pub {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .pub-teaser {
+    max-width: 16em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

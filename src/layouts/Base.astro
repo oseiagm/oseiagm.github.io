@@ -1,0 +1,74 @@
+---
+import { getImage } from 'astro:assets';
+import portrait from '../assets/samuel.jpg';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const siteTitle = 'Samuel Osei';
+const {
+  title = siteTitle,
+  description = 'Samuel Osei researches accessible computing, human-centered AI, and inclusive interaction design, with a focus on people with disabilities in Ghana.',
+} = Astro.props;
+
+const fullTitle = title === siteTitle ? siteTitle : `${title} | ${siteTitle}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = await getImage({ src: portrait, width: 600, format: 'jpg' });
+const ogImageUrl = new URL(ogImage.src, Astro.site).href;
+
+const sameAs = [
+  'https://github.com/oseiagm',
+  'https://www.linkedin.com/in/samuel-oseiagm',
+  'https://x.com/oseiagm',
+];
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Samuel Agyemang Osei',
+  alternateName: 'Samuel Osei',
+  url: Astro.site?.href,
+  image: ogImageUrl,
+  jobTitle: 'Accessibility and HCI Researcher',
+  knowsAbout: ['Human-Computer Interaction', 'Accessible computing', 'Human-centered AI', 'Inclusive design'],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Kwame Nkrumah University of Science and Technology' },
+  sameAs,
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:site_name" content={siteTitle} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content="Portrait of Samuel Osei" />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@oseiagm" />
+    <meta name="twitter:creator" content="@oseiagm" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <main id="main">
+      <slot />
+    </main>
+    <footer>&copy; {new Date().getFullYear()} Samuel Osei</footer>
+  </body>
+</html>

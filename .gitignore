@@ -1,5 +1,9 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+
+# Old Jekyll build leftovers
 _site/
 .jekyll-cache/
-.jekyll-metadata
 Gemfile.lock
-.DS_Store
