@@ -26,7 +26,7 @@ export const projects: Project[] = [
   {
     title: 'Accessible Digital-Skills Program for Students with Disabilities',
     authors: ['Samuel Osei'],
-    venue: 'Jan – Jun 2025 · TechAble Foundation, with support from the IEEE Computer Society',
+    venue: 'Jan – Jun 2025 · TechAble, with support from the IEEE Computer Society',
     blurb:
       'Designed and led an eight-week program that trained 44 university students with disabilities in web development, graphic design, and digital marketing, with a mentor for every participant and loaned laptops for those without one. In the evaluation (n = 39), participants who met their mentors weekly rated mentorship 8.9/10, against 5.3/10 for those who met monthly. Participant input also led to mid-cohort changes, such as dropping an attendance threshold that penalized people with medical and caregiving commitments.',
     teaser: techableTeaser,

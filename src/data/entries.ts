@@ -40,7 +40,7 @@ export const honors: Entry[] = [
 export const service: Entry[] = [
   {
     title: 'Founder and Executive Director',
-    detail: 'TechAble Foundation',
+    detail: 'TechAble',
     date: '2025 – Present',
     subtitle: 'Digital and AI skills for persons with disabilities; more than 60 people trained across programs.',
   },

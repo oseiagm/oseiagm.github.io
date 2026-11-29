@@ -13,8 +13,9 @@
   color-scheme: light dark;
 }
 
+/* Dark palette: follows the system unless the visitor picked light; the toggle sets data-theme. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --bg: #16171a;
     --text: #e6e6e6;
     --text-light: #a8a8a8;
@@ -23,7 +24,24 @@
     --emph: #ffa462;
     --rule: #33353a;
     --focus: #9ccbff;
+    color-scheme: dark;
   }
+}
+
+:root[data-theme='dark'] {
+  --bg: #16171a;
+  --text: #e6e6e6;
+  --text-light: #a8a8a8;
+  --accent: #6cb2ff;
+  --accent-hover: #9ccbff;
+  --emph: #ffa462;
+  --rule: #33353a;
+  --focus: #9ccbff;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
 }
 
 *,
@@ -38,6 +56,7 @@ html {
 }
 
 body {
+  position: relative;
   font-family: 'Palatino', 'Palatino Linotype', 'Palatino LT STD', 'Book Antiqua', 'Georgia', serif;
   font-weight: var(--weight-regular);
   max-width: 56rem;
@@ -121,9 +140,9 @@ h2 {
 }
 
 .skip-link {
-  position: absolute;
+  position: fixed;
   left: 1rem;
-  top: -3rem;
+  top: -4rem;
   padding: 0.5rem 0.75rem;
   background: var(--bg);
   border: 2px solid var(--focus);
@@ -132,6 +151,58 @@ h2 {
 
 .skip-link:focus {
   top: 1rem;
+}
+
+/* ---------- Theme toggle ---------- */
+
+.theme-toggle {
+  position: absolute;
+  top: -2.25rem;
+  right: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text-light);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--text);
+  border-color: var(--text-light);
+}
+
+.theme-toggle .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+/* Show the icon for the mode you would switch to. */
+.icon-sun {
+  display: none;
+}
+
+:root[data-theme='dark'] .icon-moon {
+  display: none;
+}
+
+:root[data-theme='dark'] .icon-sun {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .icon-moon {
+    display: none;
+  }
+
+  :root:not([data-theme]) .icon-sun {
+    display: block;
+  }
 }
 
 /* ---------- Intro ---------- */
@@ -281,8 +352,13 @@ footer {
 
 @media (max-width: 40em) {
   body {
-    margin-top: 2rem;
+    margin-top: 3.5rem;
     padding: 0 1rem;
+  }
+
+  .theme-toggle {
+    top: -2.75rem;
+    right: 1rem;
   }
 
   .intro {
