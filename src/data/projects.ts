@@ -35,10 +35,6 @@ export const projects: Project[] = [
     venue: '2024 – 2026 · Undergraduate thesis, KNUST',
     blurb:
       'A full-stack platform that pairs first-year students with lecturer mentors using a performance-balanced matching algorithm, cutting coordinators’ manual assignment time by 70%. Faculty dashboards track mentee performance across the undergraduate years. Deployed in 2026 to more than 500 students.',
-    links: {
-      paper: 'https://docs.google.com/document/d/1r2hTiDmopHf6DNIMQy62dZBYFtcuER9096WIbzvqZ4k/edit?tab=t.0',
-      poster: 'https://docs.google.com/presentation/d/1yORTlUvPpynJUeCNJYBE4rzdQ5JUQC0e386aZOxvUmQ/edit?usp=sharing',
-    },
   },
   {
     title: 'Accessible Digital Design Framework for Ghanaian Public Services',
