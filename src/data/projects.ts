@@ -1,6 +1,4 @@
 import type { ImageMetadata } from 'astro';
-import techableTeaser from '../assets/teasers/techable-training.webp';
-import mentoriumTeaser from '../assets/teasers/mentorium.svg';
 
 export interface Project {
   title: string;
@@ -29,8 +27,6 @@ export const projects: Project[] = [
     venue: 'Jan – Jun 2025 · TechAble, with support from the IEEE Computer Society',
     blurb:
       'Designed and led an eight-week program that trained 44 university students with disabilities in web development, graphic design, and digital marketing, with a mentor for every participant and loaned laptops for those without one. In the evaluation (n = 39), participants who met their mentors weekly rated mentorship 8.9/10, against 5.3/10 for those who met monthly. Participant input also led to mid-cohort changes, such as dropping an attendance threshold that penalized people with medical and caregiving commitments.',
-    teaser: techableTeaser,
-    teaserAlt: 'Participants working on laptops during a TechAble training session',
     links: { website: 'https://techable.africa' },
   },
   {
@@ -39,8 +35,6 @@ export const projects: Project[] = [
     venue: '2024 – 2026 · Undergraduate thesis, KNUST',
     blurb:
       'A full-stack platform that pairs first-year students with lecturer mentors using a performance-balanced matching algorithm, cutting coordinators’ manual assignment time by 70%. Faculty dashboards track mentee performance across the undergraduate years. Deployed in 2026 to more than 500 students.',
-    teaser: mentoriumTeaser,
-    teaserAlt: 'Mentorium logo',
     links: {
       paper: 'https://docs.google.com/document/d/1r2hTiDmopHf6DNIMQy62dZBYFtcuER9096WIbzvqZ4k/edit?tab=t.0',
       poster: 'https://docs.google.com/presentation/d/1yORTlUvPpynJUeCNJYBE4rzdQ5JUQC0e386aZOxvUmQ/edit?usp=sharing',

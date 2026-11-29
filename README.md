@@ -19,7 +19,7 @@ A quiet, text-first academic page. Accessibility is part of the design:
 | What | Where |
 | --- | --- |
 | Bio, contact links | `src/components/Intro.astro` |
-| Research and projects | `src/data/projects.ts` (teaser images go in `src/assets/teasers/`) |
+| Research and projects | `src/data/projects.ts` |
 | Grants, honors, service, experience, memberships | `src/data/entries.ts` |
 | Page order and section titles | `src/pages/index.astro` |
 | Colours, type, layout | `src/styles/global.css` |
