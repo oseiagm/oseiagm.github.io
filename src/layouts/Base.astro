@@ -2,6 +2,8 @@
 import { getImage } from 'astro:assets';
 import portrait from '../assets/samuel.jpg';
 import ThemeToggle from '../components/ThemeToggle.astro';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css';
 import '../styles/global.css';
 
 interface Props {
@@ -77,6 +79,13 @@ const personLd = {
     <main id="main">
       <slot />
     </main>
-    <footer>&copy; {new Date().getFullYear()} Samuel Osei</footer>
+    <footer class="footer">
+      <p>
+        This site aims to meet WCAG 2.2 AA. It is set in Atkinson Hyperlegible, a typeface designed for readers with
+        low vision, and follows your light or dark preference. If something here doesn’t work for you, please{' '}
+        <a href="mailto:sosei6013@gmail.com?subject=Website%20accessibility">tell me by email</a>.
+      </p>
+      <p>&copy; {new Date().getFullYear()} Samuel Osei</p>
+    </footer>
   </body>
 </html>

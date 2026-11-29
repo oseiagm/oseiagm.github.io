@@ -6,64 +6,54 @@ interface Props {
   project: Project;
 }
 const { project } = Astro.props;
-const { title, authors, venue, venueNote, blurb, teaser, teaserAlt, links = {} } = project;
+const { title, date, context, authors, note, blurb, teaser, links = {} } = project;
 
-const linkList = (['paper', 'poster', 'website', 'code'] as const)
+const labels = { website: 'Website', paper: 'Paper', poster: 'Poster', code: 'Code' } as const;
+const linkList = (Object.keys(labels) as (keyof typeof labels)[])
   .filter((k) => links[k])
-  .map((k) => ({ label: k, href: links[k]! }));
-const teaserHref = links.website ?? links.paper;
+  .map((k) => ({ label: labels[k], href: links[k]! }));
+const solo = authors.length === 1 && people[authors[0]]?.self;
 ---
-<article class:list={['pub', { 'no-teaser': !teaser }]}>
-  {
-    teaser && (
-      <div class="pub-teaser-wrap">
-        {teaserHref ? (
-          <a href={teaserHref} tabindex="-1" aria-hidden="true">
-            <Image class="pub-teaser" src={teaser} alt="" width={384} loading="lazy" />
-          </a>
-        ) : (
-          <Image class="pub-teaser" src={teaser} alt={teaserAlt ?? ''} width={384} loading="lazy" />
-        )}
-      </div>
-    )
-  }
-  <div class="pub-info">
-    <h3 class="pub-title">{title}</h3>
+<article class:list={['project', { 'has-teaser': teaser }]}>
+  {teaser && <Image class="project-teaser" src={teaser} alt="" width={320} loading="lazy" />}
+  <div class="project-body">
+    <div class="project-head">
+      <h3 class="project-title">{title}</h3>
+      <span class="date">{date}</span>
+    </div>
+    <p class="project-context">
+      {context}
+      {note && <strong class="project-note">{note}</strong>}
+    </p>
     {
-      !(authors.length === 1 && people[authors[0]]?.self) && (
-        <div class="pub-authors">
+      !solo && (
+        <p class="project-authors">
           {authors.map((author, i) => {
             const clean = author.replace(/[*†]/g, '').trim();
-            const equal = author.includes('†');
             const person = people[clean] ?? {};
             const name = person.self ? <strong>{clean}</strong> : clean;
             return (
               <>
                 {person.link ? <a href={person.link}>{name}</a> : name}
-                {equal && <sup>†</sup>}
+                {author.includes('†') && <sup>†</sup>}
                 {i < authors.length - 1 && ', '}
               </>
             );
           })}
-        </div>
+        </p>
       )
     }
-    <div class="pub-venue">
-      <em>{venue}</em>
-      {venueNote && <strong class="pub-note">{venueNote}</strong>}
-    </div>
+    <p class="project-blurb">{blurb}</p>
     {
       linkList.length > 0 && (
-        <div class="pub-links">
-          {linkList.map((l, i) => (
-            <>
+        <ul class="project-links" aria-label={`Links for ${title}`}>
+          {linkList.map((l) => (
+            <li>
               <a href={l.href}>{l.label}</a>
-              {i < linkList.length - 1 && ' / '}
-            </>
+            </li>
           ))}
-        </div>
+        </ul>
       )
     }
-    <p class="pub-blurb">{blurb}</p>
   </div>
 </article>

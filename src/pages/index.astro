@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Intro from '../components/Intro.astro';
+import Section from '../components/Section.astro';
 import Project from '../components/Project.astro';
 import EntryList from '../components/EntryList.astro';
 import { projects } from '../data/projects';
@@ -9,39 +10,29 @@ import { grants, honors, service, experience, memberships } from '../data/entrie
 <Base>
   <Intro />
 
-  <section aria-labelledby="research">
-    <h2 id="research">Research &amp; Projects</h2>
-    <div class="pubs">
+  <Section id="research" title="Research and projects">
+    <div class="projects">
       {projects.map((project) => <Project project={project} />)}
     </div>
-  </section>
+  </Section>
 
-  <section aria-labelledby="grants">
-    <h2 id="grants">Grants &amp; Funding</h2>
+  <Section id="grants" title="Grants and funding">
     <EntryList entries={grants} />
-  </section>
+  </Section>
 
-  <section aria-labelledby="honors">
-    <h2 id="honors">Honors &amp; Awards</h2>
-    <EntryList entries={honors} compact />
-  </section>
+  <Section id="honors" title="Honors and awards">
+    <EntryList entries={honors} />
+  </Section>
 
-  <section aria-labelledby="service">
-    <h2 id="service">Leadership &amp; Service</h2>
+  <Section id="service" title="Leadership and service">
     <EntryList entries={service} />
-  </section>
+  </Section>
 
-  <section aria-labelledby="experience">
-    <h2 id="experience">Experience</h2>
-    <EntryList entries={experience} compact />
-  </section>
+  <Section id="experience" title="Experience">
+    <EntryList entries={experience} />
+  </Section>
 
-  <section aria-labelledby="memberships">
-    <h2 id="memberships">Memberships</h2>
-    <EntryList entries={memberships} compact />
-  </section>
-
-  <p class="cv-note">
-    More detail in my <a href="/Samuel_Osei_CV.pdf" type="application/pdf">full CV<span class="visually-hidden"> (PDF)</span></a>.
-  </p>
+  <Section id="memberships" title="Memberships">
+    <EntryList entries={memberships} />
+  </Section>
 </Base>
