@@ -5,62 +5,61 @@ import Icon from './Icon.astro';
 
 const links = [
   { icon: 'mail', label: 'Email', href: 'mailto:sosei6013@gmail.com' },
-  { icon: 'cv', label: 'Curriculum vitae', href: '/Samuel_Osei_CV.pdf', pdf: true },
+  { icon: 'cv', label: 'CV', href: '/Samuel_Osei_CV.pdf', pdf: true },
   { icon: 'github', label: 'GitHub', href: 'https://github.com/oseiagm' },
   { icon: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/samuel-oseiagm' },
   { icon: 'x', label: 'X (Twitter)', href: 'https://x.com/oseiagm' },
 ] as const;
 ---
-<header class="hero">
-  <div class="hero-text">
-    <h1 class="name">Samuel Osei</h1>
-    <p class="lead">
-      I research accessible computing and human-centered AI: how adaptive, AI-powered technologies can respond to
-      differences in ability, context, and language while leaving people in control, and how people with disabilities
-      in low-resource contexts such as Ghana can take part in shaping them.
-    </p>
+<header class="intro">
+  <div class="intro-text">
+    <h1>Samuel Osei</h1>
     <p>
-      I am also interested in evaluating these systems beyond accuracy and task performance, accounting for trust,
-      effort, and lived experience. My methods include participatory design and co-design, system building and
-      prototyping, survey design and program evaluation, and empirical work in real-world settings.
+      I work on <strong>accessible computing</strong>, <strong>human-centered AI</strong>, and{' '}
+      <strong>inclusive interaction design</strong>. I am interested in AI-powered accessibility technologies and
+      adaptive interfaces that respond to differences in ability, context, language, and preference while preserving
+      people’s agency, privacy, and control; in how people with disabilities can take part in shaping these systems; and
+      in evaluating them beyond accuracy and task performance, accounting for trust, effort, and lived experience. My
+      work centers people with disabilities in low-resource contexts such as Ghana.
     </p>
     <p>
       I completed my B.Sc. in Computer Engineering at{' '}
-      <a href="https://www.knust.edu.gh/">Kwame Nkrumah University of Science and Technology (KNUST)</a> in 2025,
-      advised by{' '}
+      <a href="https://www.knust.edu.gh/">Kwame Nkrumah University of Science and Technology (KNUST)</a> in 2025, where
+      I was advised by{' '}
       <a href="https://webapps.knust.edu.gh/staff/dirsearch/profile/summary/7e6952af14b8.html"
         >Dr. (Mrs.) Theresa-Samuelle M. A. Adjaidoo</a
-      >. I founded and lead <a href="https://techable.africa/">TechAble</a>, a nonprofit that equips persons with
-      disabilities in Ghana with digital and AI skills for education, employment, and entrepreneurship; we have trained
-      more than 60 people so far. Running these programs has shown me firsthand how technical design, infrastructure,
-      and social context together decide who gets to take part in the digital world.
+      >.
     </p>
-    <p class="status">
+    <p>
+      I founded and lead <a href="https://techable.africa/">TechAble</a>, a nonprofit that equips persons
+      with disabilities in Ghana with digital and AI skills for education, employment, and entrepreneurship; we have
+      trained more than 60 people so far. Running these programs has shown me firsthand how technical design,
+      infrastructure, and social context together decide who gets to take part in the digital world.
+    </p>
+    <p>
       I am applying to Ph.D. programs in HCI, human-centered computing, and related fields, and I am always glad to talk
       about research collaborations on inclusive technology.
     </p>
   </div>
 
-  <div class="hero-side">
+  <div class="intro-side">
     <Image
       src={portrait}
       alt="Portrait of Samuel Osei"
-      class="portrait"
-      widths={[240, 360, 480]}
-      sizes="(max-width: 48rem) 9rem, 15rem"
+      class="profile-pic"
+      widths={[256, 384, 512]}
+      sizes="(max-width: 32em) 16em, 16em"
       loading="eager"
       fetchpriority="high"
     />
-    <ul class="contact" aria-label="Contact and profiles">
+    <ul class="links bare" aria-label="Contact and profiles">
       {
         links.map((l) => (
           <li>
             <a href={l.href} {...('pdf' in l ? { type: 'application/pdf' } : {})}>
               <Icon name={l.icon} />
-              <span>
-                {l.label}
-                {'pdf' in l && <span class="pdf-tag"> (PDF)</span>}
-              </span>
+              {l.label}
+              {'pdf' in l && <span class="visually-hidden"> (PDF)</span>}
             </a>
           </li>
         ))

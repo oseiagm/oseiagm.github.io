@@ -3,19 +3,20 @@ import type { Entry } from '../data/entries';
 
 interface Props {
   entries: Entry[];
+  compact?: boolean;
 }
-const { entries } = Astro.props;
+const { entries, compact = false } = Astro.props;
 ---
-<ul class="entries">
+<ul class:list={['entry-list', { compact }]}>
   {
     entries.map((e) => (
       <li class="entry">
-        <div class="entry-main">
+        <div class="entry-header">
           <span class="entry-title">{e.title}</span>
-          {e.detail && <span class="entry-detail">{e.detail}</span>}
-          {e.subtitle && <p class="entry-subtitle">{e.subtitle}</p>}
+          {e.detail && <span class="entry-detail">, {e.detail}</span>}
+          <span class="entry-date">{e.date}</span>
         </div>
-        <span class="date">{e.date}</span>
+        {e.subtitle && <div class="entry-subtitle">{e.subtitle}</div>}
       </li>
     ))
   }

@@ -7,12 +7,10 @@ A single static page built with [Astro](https://astro.build) and deployed to Git
 
 ## Design
 
-The site is meant to practise what my research is about, so accessibility is part of the design, not an add-on:
+A quiet, text-first academic page. Accessibility is part of the design:
 
-- Set in [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/), a typeface designed by the
-  Braille Institute for readers with low vision (self-hosted through Fontsource, no third-party requests).
-- Text colours are at least 7:1 against their background in both light and dark mode.
-- Keyboard focus is a high-visibility yellow highlight; there is a skip link, real landmarks, and underlined links.
+- Text colours meet WCAG AA contrast in both light and dark mode.
+- Visible keyboard focus, a skip link, real landmarks, and underlined links in running text.
 - Light and dark mode follow the system setting, with a toggle that remembers the visitor's choice.
 - On small screens everything stacks in reading order, text first.
 
