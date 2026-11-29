@@ -34,7 +34,7 @@ export const projects: Project[] = [
     authors: ['Samuel Osei', 'Vanessa Ofosu', 'Theresa-Samuelle M. A. Adjaidoo'],
     venue: '2024 – 2026 · Undergraduate thesis, KNUST',
     blurb:
-      'A full-stack platform that pairs first-year students with lecturer mentors using a performance-balanced matching algorithm, cutting coordinators’ manual assignment time by 70%. Faculty dashboards track mentee performance across the undergraduate years. Deployed in 2026 to more than 500 students.',
+      'A full-stack platform that pairs first-year students with lecturer mentors using a performance-balanced matching algorithm, cutting coordinators’ manual assignment time by 70%. Faculty dashboards track mentee performance across the undergraduate years.',
   },
   {
     title: 'Accessible Digital Design Framework for Ghanaian Public Services',
