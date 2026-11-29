@@ -156,52 +156,48 @@ h2 {
 /* ---------- Theme toggle ---------- */
 
 .theme-toggle {
-  position: absolute;
-  top: -2.25rem;
-  right: 1.5rem;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
   padding: 0;
-  border: 1px solid var(--rule);
-  border-radius: 50%;
-  background: var(--bg);
-  color: var(--text-light);
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--accent);
   cursor: pointer;
 }
 
+.theme-toggle > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
 .theme-toggle:hover {
-  color: var(--text);
-  border-color: var(--text-light);
+  color: var(--accent-hover);
+  text-decoration: underline;
 }
 
-.theme-toggle .icon {
-  width: 1.1rem;
-  height: 1.1rem;
-}
-
-/* Show the icon for the mode you would switch to. */
-.icon-sun {
+.theme-toggle[hidden] {
   display: none;
 }
 
-:root[data-theme='dark'] .icon-moon {
-  display: none;
+/* Show the option for the mode you would switch to. */
+.to-light,
+:root[data-theme='dark'] .to-dark {
+  display: none !important;
 }
 
-:root[data-theme='dark'] .icon-sun {
-  display: block;
+:root[data-theme='dark'] .to-light {
+  display: inline-flex !important;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .icon-moon {
-    display: none;
+  :root:not([data-theme]) .to-dark {
+    display: none !important;
   }
 
-  :root:not([data-theme]) .icon-sun {
-    display: block;
+  :root:not([data-theme]) .to-light {
+    display: inline-flex !important;
   }
 }
 
@@ -352,13 +348,8 @@ footer {
 
 @media (max-width: 40em) {
   body {
-    margin-top: 3.5rem;
+    margin-top: 2rem;
     padding: 0 1rem;
-  }
-
-  .theme-toggle {
-    top: -2.75rem;
-    right: 1rem;
   }
 
   .intro {
@@ -366,15 +357,14 @@ footer {
   }
 
   .profile-pic {
-    margin-top: 0.5rem;
-  }
-
-  .profile-pic {
     max-width: 12em;
-    margin: 0 auto;
+    margin: 0.5rem auto 0;
   }
 
   .links {
+    max-width: 16em;
+    margin-left: auto;
+    margin-right: auto;
     justify-content: center;
   }
 

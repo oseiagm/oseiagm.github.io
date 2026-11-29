@@ -1,31 +1,31 @@
 ---
-// Light/dark switch. Defaults to the system setting; an explicit choice is
-// remembered in localStorage. The no-flash init script lives in Base.astro.
+// Light/dark switch, shown as the last item in the contact links.
+// Defaults to the system setting; an explicit choice is remembered in
+// localStorage. The no-flash init script lives in Base.astro.
+// Icon and label show the mode you would switch to; CSS picks which one.
 ---
-<button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
-  <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-  </svg>
-  <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="12" r="4" />
-    <path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-  </svg>
+<button type="button" class="theme-toggle" id="theme-toggle" hidden>
+  <span class="to-dark">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+    </svg>
+    Dark mode
+  </span>
+  <span class="to-light">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+    </svg>
+    Light mode
+  </span>
 </button>
 
 <script>
   const button = document.getElementById('theme-toggle')!;
   const media = window.matchMedia('(prefers-color-scheme: dark)');
-
-  const current = () =>
-    (document.documentElement.dataset.theme as 'light' | 'dark' | undefined) ?? (media.matches ? 'dark' : 'light');
-
-  const sync = () => {
-    const next = current() === 'dark' ? 'light' : 'dark';
-    button.setAttribute('aria-label', `Switch to ${next} mode`);
-    button.title = `Switch to ${next} mode`;
-  };
+  const current = () => document.documentElement.dataset.theme ?? (media.matches ? 'dark' : 'light');
 
   button.addEventListener('click', () => {
     const next = current() === 'dark' ? 'light' : 'dark';
@@ -33,9 +33,8 @@
     try {
       localStorage.setItem('theme', next);
     } catch {}
-    sync();
   });
 
-  media.addEventListener('change', sync);
-  sync();
+  // The switch needs JavaScript, so it only appears once the script runs.
+  button.hidden = false;
 </script>
