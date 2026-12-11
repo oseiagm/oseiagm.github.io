@@ -1,5 +1,3 @@
-import type { ImageMetadata } from 'astro';
-
 export interface Project {
   title: string;
   /** Author names; must match `people` below to get a link or bold. Append † for equal contribution. */
@@ -8,8 +6,6 @@ export interface Project {
   venue: string;
   venueNote?: string;
   blurb: string;
-  teaser?: ImageMetadata;
-  teaserAlt?: string;
   links?: { paper?: string; poster?: string; website?: string; code?: string };
 }
 

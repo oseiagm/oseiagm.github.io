@@ -1,32 +1,17 @@
 ---
-import { Image } from 'astro:assets';
 import { people, type Project } from '../data/projects';
 
 interface Props {
   project: Project;
 }
 const { project } = Astro.props;
-const { title, authors, venue, venueNote, blurb, teaser, teaserAlt, links = {} } = project;
+const { title, authors, venue, venueNote, blurb, links = {} } = project;
 
 const linkList = (['paper', 'poster', 'website', 'code'] as const)
   .filter((k) => links[k])
   .map((k) => ({ label: k, href: links[k]! }));
-const teaserHref = links.website ?? links.paper;
 ---
-<article class:list={['pub', { 'no-teaser': !teaser }]}>
-  {
-    teaser && (
-      <div class="pub-teaser-wrap">
-        {teaserHref ? (
-          <a href={teaserHref} tabindex="-1" aria-hidden="true">
-            <Image class="pub-teaser" src={teaser} alt="" width={384} loading="lazy" />
-          </a>
-        ) : (
-          <Image class="pub-teaser" src={teaser} alt={teaserAlt ?? ''} width={384} loading="lazy" />
-        )}
-      </div>
-    )
-  }
+<article class="pub">
   <div class="pub-info">
     <h3 class="pub-title">{title}</h3>
     {
